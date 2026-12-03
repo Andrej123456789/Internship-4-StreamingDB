@@ -31,12 +31,33 @@ CREATE TABLE genre (
 	name VARCHAR(50) NOT NULL
 );
 
-CREATE TABLE titile_genre (
-	id_title SERIAL,
-	id_genre SERIAL,
+CREATE TABLE title_genre (
+	id_title INTEGER,
+	id_genre INTEGER,
 
 	PRIMARY KEY (id_title, id_genre),
 
 	FOREIGN KEY (id_title) REFERENCES title(id_title),
 	FOREIGN KEY (id_genre) REFERENCES genre(id_genre)
 );
+
+CREATE TABLE season (
+	id_season SERIAL PRIMARY KEY,
+	id_title INTEGER NOT NULL,
+	number INTEGER NOT NULL,
+	release_year INTEGER,
+
+	FOREIGN KEY (id_title) REFERENCES title(id_title),
+	UNIQUE(id_title, number)
+);
+
+CREATE TABLE episode (
+	id_episode SERIAL PRIMARY KEY,
+	id_season INTEGER NOT NULL,
+	name VARCHAR(100),
+	number INTEGER NOT NULL,
+	duration INTEGER,
+
+	FOREIGN KEY (id_season) REFERENCES season(id_season),
+	UNIQUE(id_season, number)
+)
