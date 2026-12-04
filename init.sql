@@ -59,7 +59,7 @@ CREATE TYPE PREMIUM_STATUS AS ENUM (
 
 CREATE TABLE title (
 	id_title SERIAL PRIMARY KEY,
-	title_name VARCHAR(100) NOT NULL,
+	title_name VARCHAR(500) NOT NULL,
 	title_type TITLE_TYPE,
 	release_year INTEGER,
 	country VARCHAR(100),
@@ -96,9 +96,9 @@ CREATE TABLE season (
 CREATE TABLE episode (
 	id_episode SERIAL PRIMARY KEY,
 	id_season INTEGER NOT NULL,
-	episode_name VARCHAR(100),
+	episode_name VARCHAR(500),
 	episode_number INTEGER NOT NULL,
-	duration INTEGER,
+	duration FLOAT,
 
 	FOREIGN KEY (id_season) REFERENCES season(id_season),
 	UNIQUE (id_season, episode_number)
@@ -142,7 +142,7 @@ CREATE TABLE subscription_plan (
 	price FLOAT,
 	max_screens INTEGER,
 	quality SCREEN_QUALITY,
-	description VARCHAR(5000)
+	_description VARCHAR(5000)
 );
 
 CREATE TABLE streaming_user (
@@ -159,9 +159,9 @@ CREATE TABLE streaming_subscription (
 	id_streaming_subscription SERIAL PRIMARY KEY,
 	id_user INTEGER NOT NULL,
 	id_subscription_plan INTEGER NOT NULL,
-	start_date DATE,
+	_start_date DATE,
 	end_date DATE,
-	status SUBSCRIPTION_STATUS,
+	_status SUBSCRIPTION_STATUS,
 	total_price FLOAT,
 
 	FOREIGN KEY (id_user) REFERENCES streaming_user(id_user),
@@ -176,9 +176,9 @@ ALTER TABLE streaming_subscription
 ADD CONSTRAINT no_overlapping_active_subscriptions
 EXCLUDE USING GIST (
     id_user WITH =,
-    daterange(start_date, end_date, '[]') WITH &&
+    daterange(_start_date, end_date, '[]') WITH &&
 )
-WHERE (status = 'active');
+WHERE (_status = 'active');
 
 /* ---------------------------------------------- */
 
@@ -206,7 +206,7 @@ CREATE TABLE review (
 	id_user INTEGER NOT NULL,
 	id_title INTEGER NOT NULL,
 	stars INTEGER NOT NULL,
-	description VARCHAR(5000),
+	_description VARCHAR(5000),
 	date_creation DATE,
 
 	FOREIGN KEY (id_user) REFERENCES streaming_user(id_user),
@@ -235,7 +235,7 @@ CREATE TABLE premium (
 	id_premium SERIAL PRIMARY KEY,
 	id_user INTEGER NOT NULL,
 	activation_date DATE,
-	status PREMIUM_STATUS,
+	_status PREMIUM_STATUS,
 
 	FOREIGN KEY (id_user) REFERENCES streaming_user(id_user)
 );
